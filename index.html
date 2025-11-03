@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Plan: Maison d'Hôtes (Côtes-d'Armor)</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chargement de la police Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+      /* Définition de la police par défaut */
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      /* Style pour les tables pour une meilleure lisibilité */
+      th {
+        @apply px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider bg-gray-50;
+      }
+      td {
+        @apply px-4 py-4 text-sm text-gray-800;
+      }
+      tr:nth-child(even) {
+        @apply bg-gray-50;
+      }
+      table {
+         @apply min-w-full divide-y divide-gray-200 border border-gray-200 rounded-lg shadow-sm mb-8;
+      }
+      h2 {
+        @apply text-2xl font-semibold text-blue-800 mb-6 pb-2 border-b border-blue-100;
+      }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 sm:p-8">
+
+    <div class="max-w-6xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
+        
+        <!-- En-tête -->
+        <header class="bg-blue-800 text-white p-6 sm:p-8">
+            <h1 class="text-3xl md:text-4xl font-bold">Business Plan: Maison d'Hôtes</h1>
+            <p class="text-xl md:text-2xl opacity-90 mt-1">Projet en Côtes-d'Armor, Bretagne</p>
+        </header>
+
+        <!-- Navigation par Onglets -->
+        <nav class="bg-gray-50 border-b border-gray-200">
+            <div id="tab-buttons" class="flex flex-wrap -mb-px px-4 sm:px-8">
+                <!-- Les boutons d'onglets -->
+                <button class="tab-button py-4 px-5 text-center border-b-2 text-sm font-medium transition-all duration-200 ease-in-out text-blue-600 border-blue-600" data-tab="tab1">
+                    Synthèse
+                </button>
+                <button class="tab-button py-4 px-5 text-center border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 transition-all duration-200 ease-in-out" data-tab="tab2">
+                    Étude de Marché
+                </button>
+                <button class="tab-button py-4 px-5 text-center border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 transition-all duration-200 ease-in-out" data-tab="tab3">
+                    Offre & Stratégie
+                </button>
+                <button class="tab-button py-4 px-5 text-center border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 transition-all duration-200 ease-in-out" data-tab="tab4">
+                    Prévisionnel Financier
+                </button>
+                <button class="tab-button py-4 px-5 text-center border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 transition-all duration-200 ease-in-out" data-tab="tab5">
+                    Statut & Hypothèses
+                </button>
+            </div>
+        </nav>
+
+        <!-- Contenu des Onglets -->
+        <main class="p-6 sm:p-8">
+
+            <!-- =================================== -->
+            <!-- Onglet 1: Synthèse                  -->
+            <!-- =================================== -->
+            <div id="tab1" class="tab-content space-y-6">
+                <h2 class="text-2xl font-semibold text-blue-800 mb-6 pb-2 border-b border-blue-100">Synthèse & Vue d'Ensemble</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="w-1/3 px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Catégorie</th>
+                                <th class="w-2/3 px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="font-semibold">Nom du Projet</td>
+                                <td>Maison d'hôtes [Nom de votre maison]</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Porteur(s) de Projet</td>
+                                <td>[Votre Nom / Vos Noms]</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Concept</td>
+                                <td>Maison d'hôtes de charme (ex: 4 chambres) axée sur l'authenticité bretonne, le calme et les produits locaux. Offre de table d'hôtes sur réservation.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Emplacement</td>
+                                <td>[Ville/Village précis dans les Côtes-d'Armor, ex: Près de Perros-Guirec, Paimpol, Dinan, etc.]</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Points Forts de l'Emplacement</td>
+                                <td>Proximité Côte de Granit Rose, GR34, tranquillité, bâtiment de caractère (ex: longère en granit), etc.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Clientèle Cible</td>
+                                <td class="text-sm">
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>Couples (30-60 ans) recherchant le calme et l'authenticité.</li>
+                                        <li>Randonneurs (français et étrangers, GR34).</li>
+                                        <li>Touristes étrangers (Britanniques, Allemands, Hollandais) hors-saison.</li>
+                                        <li>Familles (en période de vacances scolaires).</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Objectif Principal (An 1)</td>
+                                <td>Atteindre un taux d'occupation moyen de 45% la première année.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Objectif Financier (An 1)</td>
+                                <td>Viser un Chiffre d'Affaires de [Montant €] en Année 1.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Besoin de Financement</td>
+                                <td>[Montant total €] (détaillé dans l'onglet financier).</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Structure Juridique Envisagée</td>
+                                <td>[ex: Micro-entreprise, Entreprise Individuelle (EI), SASU, etc.]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- =================================== -->
+            <!-- Onglet 2: Étude de Marché           -->
+            <!-- =================================== -->
+            <div id="tab2" class="tab-content hidden space-y-8">
+                <h2>1. Le Marché du Tourisme (Côtes-d'Armor)</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Indicateur</th>
+                                <th>Analyse / Données</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-semibold">Saisonnalité</td>
+                                <td>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li><strong>Très Haute Saison :</strong> Juillet - Août (demande très forte, prix max).</li>
+                                        <li><strong>Haute Saison :</strong> Mai, Juin, Septembre (forte demande, randonneurs, couples).</li>
+                                        <li><strong>Basse Saison :</strong> Octobre - Avril (demande faible, axée week-ends et petites vacances).</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Attractivité (22)</td>
+                                <td><strong>Moteurs Principaux :</strong> Côte de Granit Rose (Perros-Guirec, Ploumanac'h), Île de Bréhat, Paimpol, GR34 (sentier des douaniers), Dinan (cité médiévale), Cap Fréhel.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Tendances Actuelles</td>
+                                <td>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>"Slow tourisme" : recherche de calme, nature, randonnée.</li>
+                                        <li>Demande forte pour l'authenticité et les produits locaux (table d'hôtes).</li>
+                                        <li>Éco-tourisme et hébergements responsables.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Chiffres Clés (ex)</td>
+                                <td>[ex: X millions de nuitées touristiques par an dans le 22] - <em>Source: Observatoire du Tourisme de Bretagne</em></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>2. Analyse de la Concurrence (Exemple de structure)</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nom du Concurrent</th>
+                                <th>Type (Hôte, Gîte, Hôtel)</th>
+                                <th>Emplacement</th>
+                                <th>Gamme de Prix (approx.)</th>
+                                <th>Ce qu'ils font bien (Les +)</th>
+                                <th>Ce qui leur manque (Les -)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><em>Ex: Maison d'hôtes A</em></td>
+                                <td>Maison d'hôtes (5 ch.)</td>
+                                <td>Perros-Guirec</td>
+                                <td>110€ - 130€</td>
+                                <td>Vue mer, très bon référencement Booking</td>
+                                <td>Décoration datée, pas de table d'hôtes</td>
+                            </tr>
+                            <tr>
+                                <td><em>Ex: Gîte B</em></td>
+                                <td>Gîte rural</td>
+                                <td>Près de Paimpol</td>
+                                <td>600€ / semaine</td>
+                                <td>Indépendance, calme, piscine</td>
+                                <td>Isolé, minimum 1 semaine</td>
+                            </tr>
+                            <tr>
+                                <td><em>Ex: Hôtel C</em></td>
+                                <td>Hôtel 3 étoiles</td>
+                                <td>Lannion</td>
+                                <td>90€ - 120€</td>
+                                <td>Services pro, ouvert 24/7</td>
+                                <td>Impersonnel, petit-déj industriel</td>
+                            </tr>
+                            <tr>
+                                <td><em>[À compléter]</em></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><em>[À compléter]</em></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <h2>3. Clientèle Cible Détaillée</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Segment de Clientèle</th>
+                                <th>Besoins & Attentes</th>
+                                <th>Comment les Attirer ?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-semibold">Les Randonneurs (GR34)</td>
+                                <td>Proximité du sentier, bon petit-déjeuner, panier-repas, flexibilité.</td>
+                                <td>Partenariat "Rando-Accueil", services dédiés (séchage chaussures, cartes).</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Les Couples (Romantiques)</td>
+                                <td>Charme, décoration soignée, calme, intimité, services "plus" (ex: champagne, fleurs).</td>
+                                <td>Belles photos, offre "week-end romantique", table d'hôtes de qualité.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Les Familles (Vacances)</td>
+                                <td>Chambres familiales/communicantes, sécurité, jardin, conseils d'activités, petit-déj adapté.</td>
+                                <td>Mettre en avant les équipements (lit bébé, etc.), photos du jardin.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Les "Slow Touristes"</td>
+                                <td>Authenticité, contact avec les hôtes, produits locaux, conseils hors des sentiers battus.</td>
+                                <td>Mettre en avant le "fait maison", votre connaissance de la région, le calme.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- =================================== -->
+            <!-- Onglet 3: Offre & Stratégie         -->
+            <!-- =================================== -->
+            <div id="tab3" class="tab-content hidden space-y-8">
+                <h2>1. Description de l'Offre</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="w-1/3">Service</th>
+                                <th class="w-2/3">Description Détaillée</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-semibold">Hébergement</td>
+                                <td>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>[Nombre, ex: 4] chambres d'hôtes.</li>
+                                        <li><strong>Chambre 1 "Armor"</strong> (2 pers, 20m², SDB privée, vue jardin).</li>
+                                        <li><strong>Chambre 2 "Argoat"</strong> (2 pers, 18m², SDB privée, vue cour).</li>
+                                        <li><strong>Chambre 3 "Granit Rose"</strong> (Suite familiale, 4 pers, 30m², SDB).</li>
+                                        <li><strong>Chambre 4 "[Nom]"</strong> ...</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Petit-Déjeuner (Inclus)</td>
+                                <td>Inclus dans le prix de la nuitée. <br>Produits locaux et/ou "fait maison" (confitures, crêpes, far breton, yaourts, jus de pomme local...).</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Table d'Hôtes (Option)</td>
+                                <td>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>Sur réservation (ex: 3 fois/semaine).</li>
+                                        <li>Menu unique (ex: 30€/pers) basé sur les produits de la mer ou du terroir.</li>
+                                        <li>Ambiance conviviale.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Services Additionnels</td>
+                                <td>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>Wi-Fi gratuit (fibre si possible).</li>
+                                        <li>Parking privé.</li>
+                                        <li>Local vélos/randonnée sécurisé.</li>
+                                        <li>[Optionnel payant: Location de vélos électriques, paniers pique-nique].</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>2. Stratégie de Prix (Exemple)</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Prestation</th>
+                                <th>Prix Basse Saison (Oct-Avr)</th>
+                                <th>Prix Moyenne Saison (Mai-Juin / Sept)</th>
+                                <th>Prix Haute Saison (Juil-Août)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-semibold">Chambre "Armor" (2p)</td><td class="text-center">85 €</td><td class="text-center">95 €</td><td class="text-center">110 €</td></tr>
+                            <tr><td class="font-semibold">Chambre "Argoat" (2p)</td><td class="text-center">80 €</td><td class="text-center">90 €</td><td class="text-center">105 €</td></tr>
+                            <tr><td class="font-semibold">Suite "Granit Rose" (4p)</td><td class="text-center">130 €</td><td class="text-center">145 €</td><td class="text-center">165 €</td></tr>
+                            <tr><td class="font-semibold">Chambre "[Nom]"</td><td class="text-center">...</td><td class="text-center">...</td><td class="text-center">...</td></tr>
+                            <tr><td class="font-semibold">Table d'Hôtes (par pers.)</td><td class="text-center">30 € (Toute l'année)</td><td class="text-center">30 €</td><td class="text-center">30 €</td></tr>
+                            <tr><td class="font-semibold">Panier Pique-Nique</td><td class="text-center">12 € (Toute l'année)</td><td class="text-center">12 €</td><td class="text-center">12 €</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>3. Analyse SWOT</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white border border-gray-200 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold text-green-700 mb-2">Forces</h3>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li>Charme du bâtiment (longère, pierre...)</li>
+                            <li>Emplacement stratégique (proximité [Site X])</li>
+                            <li>Accueil personnalisé</li>
+                            <li>Qualité du petit-déjeuner / table d'hôtes</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold text-red-700 mb-2">Faiblesses</h3>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li>Manque de notoriété (démarrage)</li>
+                            <li>Faible capacité (ex: 4 chambres)</li>
+                            <li>Forte saisonnalité de l'activité</li>
+                            <li>Dépendance aux plateformes (Booking, etc.) au début</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold text-blue-700 mb-2">Opportunités</h3>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li>Demande croissante pour le "slow tourisme"</li>
+                            <li>Partenariats locaux (restaurants, activités)</li>
+                            <li>Développement de services annexes (vélo, bien-être)</li>
+                            <li>Bonne réputation en ligne (à construire)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold text-yellow-700 mb-2">Menaces</h3>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li>Concurrence forte (autres gîtes, Airbnb)</li>
+                            <li>Augmentation des coûts (énergie, matières premières)</li>
+                            <li>Réglementations / Fiscalité</li>
+                            <li>Mauvaise météo impactant les réservations de court terme</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>4. Plan de Commercialisation & Marketing</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Canal</th>
+                                <th>Action</th>
+                                <th>Objectif</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-semibold">En Ligne (Site Web)</td>
+                                <td>Créer un site web avec moteur de réservation directe (ex: Elloha, Amenitiz).</td>
+                                <td>Favoriser la réservation directe (0% commission).</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">En Ligne (OTAs)</td>
+                                <td>Inscription sur Booking.com, Airbnb, (Gîtes de France/Clévacances si labellisé).</td>
+                                <td>Gagner en visibilité rapidement, gérer le planning.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">En Ligne (Réseaux)</td>
+                                <td>Page Instagram & Facebook (belles photos, "coulisses", plats).</td>
+                                <td>Créer une communauté, inspirer, montrer l'ambiance.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">En Ligne (Référencement)</td>
+                                <td>Fiche Google My Business complète et à jour (essentiel !).</td>
+                                <td>Être visible sur Google Maps.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Hors Ligne (Local)</td>
+                                <td>Inscription Office de Tourisme (ex: Baie de Lannion, Guingamp...).</td>
+                                <td>Capter les visiteurs sur place.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Hors Ligne (Partenariats)</td>
+                                <td>Flyers chez les restaurateurs, artisans, loueurs de vélos...</td>
+                                <td>Créer un réseau d'apporteurs d'affaires.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- =================================== -->
+            <!-- Onglet 4: Prévisionnel Financier    -->
+            <!-- =================================== -->
+            <div id="tab4" class="tab-content hidden space-y-8">
+                <h2>1. Plan d'Investissement Initial (HT)</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Poste d'Investissement</th>
+                                <th>Montant (€ HT)</th>
+                                <th>Amortissement (Durée)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-semibold">Immobilier (si achat)</td><td>[Montant]</td><td>20-25 ans</td></tr>
+                            <tr><td class="font-semibold">Travaux & Rénovation</td><td>[Montant]</td><td>10-15 ans</td></tr>
+                            <tr><td>- Maçonnerie, isolation</td><td>[Montant]</td><td></td></tr>
+                            <tr><td>- Plomberie, électricité</td><td>[Montant]</td><td></td></tr>
+                            <tr><td>- Création SDB</td><td>[Montant]</td><td></td></tr>
+                            <tr><td class="font-semibold">Mobilier & Décoration (Chambres)</td><td>[Montant]</td><td>7-10 ans</td></tr>
+                            <tr><td class="font-semibold">Mobilier (Parties communes)</td><td>[Montant]</td><td>7-10 ans</td></tr>
+                            <tr><td class="font-semibold">Matériel Cuisine (Table d'hôtes)</td><td>[Montant]</td><td>5-7 ans</td></tr>
+                            <tr><td class="font-semibold">Linge de maison (lits, SDB)</td><td>[Montant]</td><td>3 ans</td></tr>
+                            <tr><td class="font-semibold">Matériel Informatique & Site Web</td><td>[Montant]</td><td>3 ans</td></tr>
+                            <tr><td class="font-semibold">Frais de création (statuts, etc.)</td><td>[Montant]</td><td></td></tr>
+                            <tr><td class="font-semibold">Trésorerie de Départ (Fonds de roulement)</td><td>[Montant]</td><td></td></tr>
+                            <tr class="bg-gray-100 font-bold"><td class="font-semibold">TOTAL INVESTISSEMENT</td><td>[TOTAL I]</td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>2. Plan de Financement</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source de Financement</th>
+                                <th>Montant (€)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-semibold">Apport Personnel</td><td>[Montant]</td></tr>
+                            <tr><td class="font-semibold">Prêt Bancaire (Emprunt)</td><td>[Montant]</td></tr>
+                            <tr><td class="font-semibold">Aides & Subventions (ex: Région)</td><td>[Montant]</td></tr>
+                            <tr class="bg-gray-100 font-bold"><td class="font-semibold">TOTAL FINANCEMENT</td><td>[TOTAL F]</td></tr>
+                            <tr><td colspan="2"><em>(Doit être égal au Total Investissement)</em></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>3. Compte de Résultat Prévisionnel (Années 1, 2, 3)</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ligne</th>
+                                <th>Année 1 (€)</th>
+                                <th>Année 2 (€)</th>
+                                <th>Année 3 (€)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-blue-50"><td class="font-semibold" colspan="4">CHIFFRE D'AFFAIRES (CA)</td></tr>
+                            <tr><td>- CA Nuitées (Chambres)</td><td>[CA Nuitées A1]</td><td>[CA Nuitées A2]</td><td>[CA Nuitées A3]</td></tr>
+                            <tr><td>- CA Table d'Hôtes</td><td>[CA Table A1]</td><td>[CA Table A2]</td><td>[CA Table A3]</td></tr>
+                            <tr><td>- CA Services Annexes (vélos, etc.)</td><td>...</td><td>...</td><td>...</td></tr>
+                            <tr class="font-semibold bg-gray-100"><td>Total CA (A)</td><td></td><td></td><td></td></tr>
+                            <tr class="bg-blue-50"><td class="font-semibold" colspan="4">CHARGES VARIABLES</td></tr>
+                            <tr><td>- Achats nourriture (Petit-déj)</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Achats nourriture (Table d'hôtes)</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Commissions OTAs (Booking, etc.)</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Frais de blanchisserie (si externalisée)</td><td></td><td></td><td></td></tr>
+                            <tr class="font-semibold bg-gray-100"><td>Total Charges Variables (B)</td><td></td><td></td><td></td></tr>
+                            <tr class="font-bold bg-gray-200"><td>MARGE BRUTE (A - B)</td><td></td><td></td><td></td></tr>
+                            <tr class="bg-blue-50"><td class="font-semibold" colspan="4">CHARGES FIXES</td></tr>
+                            <tr><td>- Loyer (si location) / Remb. Emprunt (Intérêts)</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Assurances (RC Pro, Bâtiment)</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Énergie (Eau, Électricité, Gaz/Fioul)</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Entretien & Maintenance</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Marketing & Publicité (Abo OTAs, site)</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Comptabilité & Frais bancaires</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Taxes (CFE, Taxe de séjour collectée)</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Salaires & Charges sociales (si applicable)</td><td></td><td></td><td></td></tr>
+                            <tr class="font-semibold bg-gray-100"><td>Total Charges Fixes (C)</td><td></td><td></td><td></td></tr>
+                            <tr class="font-bold bg-gray-200"><td>EBE (Excédent Brut d'Exploitation)</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Dotations aux Amortissements</td><td></td><td></td><td></td></tr>
+                            <tr class="font-semibold bg-gray-100"><td>Résultat d'Exploitation (REX)</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Résultat Financier (Intérêts emprunt)</td><td></td><td></td><td></td></tr>
+                            <tr class="font-semibold bg-gray-100"><td>Résultat Avant Impôt</td><td></td><td></td><td></td></tr>
+                            <tr><td>- Impôt sur les Sociétés (si applicable)</td><td></td><td></td><td></td></tr>
+                            <tr class="font-bold text-blue-900 bg-blue-100"><td>RÉSULTAT NET COMPTABLE</td><td></td><td></td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- =================================== -->
+            <!-- Onglet 5: Statut & Hypothèses       -->
+            <!-- =================================== -->
+            <div id="tab5" class="tab-content hidden space-y-8">
+                <p class="text-sm text-gray-600 bg-yellow-50 border border-yellow-200 p-4 rounded-lg">
+                    <strong>Note :</strong> C'est l'onglet qui "pilote" l'onglet financier. Si vous changez un taux d'occupation ici, le CA doit changer dans l'onglet 4.
+                </p>
+
+                <h2>1. Statut Juridique</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Option Envisagée</th>
+                                <th>Avantages</th>
+                                <th>Inconvénients</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-semibold">Micro-Entreprise</td>
+                                <td>Simple à créer, charges sociales sur CA encaissé.</td>
+                                <td>Plafond de CA (77 700€ pour cette activité), pas de déduction des charges (travaux, achats), TVA non récupérable.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">EI (Entreprise Individuelle)</td>
+                                <td>Création simple, déduction de toutes les charges (régime réel).</td>
+                                <td>Responsabilité illimitée (sauf option EIRL/PE), calcul des charges sociales sur le bénéfice.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">Société (EURL/SASU)</td>
+                                <td>Séparation des patrimoines (pro/perso), crédibilité bancaire, charges déductibles.</td>
+                                <td>Coûts de création et de gestion (comptable) plus élevés.</td>
+                            </tr>
+                            <tr class="bg-gray-100 font-bold">
+                                <td class="font-semibold">Choix Retenu</td>
+                                <td>[Indiquer votre choix]</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>2. Hypothèses de Chiffre d'Affaires (Base de calcul)</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paramètre</th>
+                                <th>Hypothèse Année 1</th>
+                                <th>Hypothèse Année 2</th>
+                                <th>Hypothèse Année 3</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-semibold">Nombre de chambres</td><td>4</td><td>4</td><td>4</td></tr>
+                            <tr><td class="font-semibold">Nombre de jours d'ouverture</td><td>365</td><td>365</td><td>365</td></tr>
+                            <tr><td class="font-semibold">Prix Nuitée Moyen (Pondéré)</td><td>95 €</td><td>98 €</td><td>100 €</td></tr>
+                            <tr><td class="font-semibold">Taux d'Occupation (TO) - Basse Saison</td><td>20%</td><td>25%</td><td>30%</td></tr>
+                            <tr><td class="font-semibold">Taux d'Occupation (TO) - Moyenne Saison</td><td>50%</td><td>55%</td><td>60%</td></tr>
+                            <tr><td class="font-semibold">Taux d'Occupation (TO) - Haute Saison</td><td>85%</td><td>90%</td><td>90%</td></tr>
+                            <tr><td class="font-semibold">Taux d'Occupation (TO) - Annuel Moyen</td><td class="font-bold">[Calculé]</td><td class="font-bold">[Calculé]</td><td class="font-bold">[Calculé]</td></tr>
+                            <tr><td class="font-semibold">% Réservations via OTAs (Commission)</td><td>40% (Commission moyenne 15%)</td><td>30%</td><td>25%</td></tr>
+                            <tr><td class="font-semibold">% Réservations Directes</td><td>60%</td><td>70%</td><td>75%</td></tr>
+                            <tr><td class="font-semibold">Table d'Hôtes (Prix moyen)</td><td>30 €</td><td>30 €</td><td>31 €</td></tr>
+                            <tr><td class="font-semibold">Table d'Hôtes (Taux de "prise")</td><td>25% (des clients présents)</td><td>30%</td><td>30%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>3. Hypothèses de Charges</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paramètre</th>
+                                <th>Hypothèse de Calcul</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-semibold">Coût Matière Petit-Déjeuner</td><td>[ex: 3.50 €] par client</td></tr>
+                            <tr><td class="font-semibold">Coût Matière Table d'Hôtes</td><td>[ex: 30%] du prix de vente (soit 9€ si vendu 30€)</td></tr>
+                            <tr><td class="font-semibold">Commission OTA moyenne</td><td>15% (sur le CA généré par les OTAs)</td></tr>
+                            <tr><td class="font-semibold">Blanchisserie (si ext.)</td><td>[ex: 8 €] par chambre louée</td></tr>
+                            <tr><td class="font-semibold">Énergie (Eau, Élec, Chauffage)</td><td>[Montant mensuel ou annuel estimé]</td></tr>
+                            <tr><td class="font-semibold">Assurance RC Pro</td><td>[Montant annuel]</td></tr>
+                            <tr><td class="font-semibold">Abonnement Marketing</td><td>[ex: Coût moteur résa + Google Ads]</td></tr>
+                            <tr><td class="font-semibold">Remboursement Emprunt</td><td>[Montant mensualité] (selon simulation bancaire)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Script JavaScript pour la fonctionnalité des onglets -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+          button.addEventListener('click', () => {
+            const tabId = button.getAttribute('data-tab');
+
+            // Désactiver tous les boutons et cacher tous les contenus
+            tabButtons.forEach(btn => {
+                btn.classList.remove('text-blue-600', 'border-blue-600');
+                btn.classList.add('text-gray-500', 'border-transparent', 'hover:text-gray-700', 'hover:border-gray-300');
+            });
+            tabContents.forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Activer le bouton cliqué et afficher son contenu
+            button.classList.add('text-blue-600', 'border-blue-600');
+            button.classList.remove('text-gray-500', 'border-transparent', 'hover:text-gray-700', 'hover:border-gray-300');
+            document.getElementById(tabId).classList.remove('hidden');
+          });
+        });
+      });
+    </script>
+
+</body>
+</html>
