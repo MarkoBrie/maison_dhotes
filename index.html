@@ -32,6 +32,20 @@
       h2 {
         @apply text-2xl font-semibold text-blue-800 mb-6 pb-2 border-b border-blue-100;
       }
+      /* Styles pour les champs de saisie du simulateur */
+      .calc-input {
+        @apply w-full p-2 border border-gray-300 rounded-md shadow-sm text-right font-medium;
+      }
+      .calc-label {
+        @apply text-sm font-medium text-gray-700 block;
+      }
+      /* Style pour les résultats calculés */
+      .calc-output {
+        @apply font-semibold text-blue-700 text-base;
+      }
+      .calc-output-total {
+        @apply font-bold text-xl text-blue-900;
+      }
     </style>
 </head>
 <body class="bg-gray-100 p-4 sm:p-8">
@@ -440,9 +454,114 @@
 
             <!-- =================================== -->
             <!-- Onglet 4: Prévisionnel Financier    -->
+            <!-- (MAINTENANT INTERACTIF)             -->
             <!-- =================================== -->
             <div id="tab4" class="tab-content hidden space-y-8">
-                <h2>1. Plan d'Investissement Initial (HT)</h2>
+                
+                <!-- Section Simulateur -->
+                <h2>Simulateur de Revenus (Année 1)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 bg-blue-50 rounded-lg border border-blue-200">
+                    
+                    <div>
+                        <label for="nb_chambres" class="calc-label">Nombre de chambres</label>
+                        <input type="number" id="nb_chambres" class="calc-input" value="4">
+                    </div>
+                    <div>
+                        <label for="prix_moyen" class="calc-label">Prix nuitée moyen (€)</label>
+                        <input type="number" id="prix_moyen" class="calc-input" value="95">
+                    </div>
+                    <div>
+                        <label for="to_moyen" class="calc-label">Taux d'occupation moyen (%)</label>
+                        <input type="number" id="to_moyen" class="calc-input" value="45">
+                    </div>
+                    <div>
+                        <label for="cout_pdj" class="calc-label">Coût Pdj / personne (€)</label>
+                        <input type="number" id="cout_pdj" class="calc-input" value="3.5">
+                    </div>
+                    <div>
+                        <label for="pct_ota" class="calc-label">% Réservations via OTAs</label>
+                        <input type="number" id="pct_ota" class="calc-input" value="40">
+                    </div>
+                    <div>
+                        <label for="commission_ota" class="calc-label">Commission OTA moyenne (%)</label>
+                        <input type="number" id="commission_ota" class="calc-input" value="15">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="charges_fixes" class="calc-label">Total Charges Fixes Annuelles (€)</label>
+                        <input type="number" id="charges_fixes" class="calc-input" value="20000" placeholder="Assurances, énergie, entretien, etc.">
+                    </div>
+                </div>
+
+                <!-- Section Compte de Résultat Prévisionnel (Calculé) -->
+                <h2>Compte de Résultat Prévisionnel (Année 1)</h2>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ligne</th>
+                                <th class="text-right">Montant (€)</th>
+                                <th class="w-1/2">Détail (Hypothèses)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-blue-50"><td class_blank="font-semibold" colspan="3">CHIFFRE D'AFFAIRES (CA)</td></tr>
+                            <tr>
+                                <td>+ CA Nuitées (Chambres)</td>
+                                <td class="text-right"><span id="out_ca_nuitees" class="calc-output">0 €</span></td>
+                                <td><span id="out_total_nuitees">0</span> nuitées x <span id="out_prix_moyen_rappel">95</span> €</td>
+                            </tr>
+                            <tr class="font-semibold bg-gray-100">
+                                <td>Total CA (A)</td>
+                                <td class="text-right"><span id="out_total_ca" class="calc-output">0 €</span></td>
+                                <td></td>
+                            </tr>
+                            
+                            <tr class="bg-blue-50"><td class="font-semibold" colspan="3">CHARGES VARIABLES</td></tr>
+                            <tr>
+                                <td>- Coûts Petit-Déjeuner</td>
+                                <td class="text-right"><span id="out_cout_pdj" class="calc-output">0 €</span></td>
+                                <td>(<span id="out_total_nuitees_rappel1">0</span> nuitées x 2 pers) x <span id="out_cout_pdj_rappel">3.5</span> €</td>
+                            </tr>
+                            <tr>
+                                <td>- Commissions OTAs</td>
+                                <td class="text-right"><span id="out_cout_ota" class="calc-output">0 €</span></td>
+                                <td>(<span id="out_ca_nuitees_rappel">0</span> € x <span id="out_pct_ota_rappel">40</span>%) x <span id="out_commission_ota_rappel">15</span>%</td>
+                            </tr>
+                            <tr class="font-semibold bg-gray-100">
+                                <td>Total Charges Variables (B)</td>
+                                <td class="text-right"><span id="out_total_charges_variables" class="calc-output">0 €</span></td>
+                                <td></td>
+                            </tr>
+                            
+                            <tr class="font-bold bg-gray-200">
+                                <td>MARGE BRUTE (A - B)</td>
+                                <td class="text-right"><span id="out_marge_brute" class="calc-output">0 €</span></td>
+                                <td></td>
+                            </tr>
+                            
+                            <tr class="bg-blue-50"><td class="font-semibold" colspan="3">CHARGES FIXES</td></tr>
+                            <tr>
+                                <td>- Total Charges Fixes Annuelles</td>
+                                <td class="text-right"><span id="out_charges_fixes" class="calc-output">0 €</span></td>
+                                <td>Assurances, Énergie, Entretien, Taxes, etc.</td>
+                            </tr>
+                            <tr class="font-semibold bg-gray-100">
+                                <td>Total Charges Fixes (C)</td>
+                                <td class="text-right"><span id="out_total_charges_fixes" class="calc-output">0 €</span></td>
+                                <td></td>
+                            </tr>
+                            
+                            <tr class="font-bold text-blue-900 bg-blue-100">
+                                <td>RÉSULTAT AVANT IMPÔT (EBE simplifié)</td>
+                                <td class="text-right"><span id="out_resultat" class="calc-output-total">0 €</span></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Section Investissement & Financement (statique) -->
+                <h2>1. Plan d'Investissement Initial (Statique)</h2>
                 <div class="overflow-x-auto">
                     <table>
                         <thead>
@@ -455,22 +574,13 @@
                         <tbody>
                             <tr><td class="font-semibold">Immobilier (si achat)</td><td>[Montant]</td><td>20-25 ans</td></tr>
                             <tr><td class="font-semibold">Travaux & Rénovation</td><td>[Montant]</td><td>10-15 ans</td></tr>
-                            <tr><td>- Maçonnerie, isolation</td><td>[Montant]</td><td></td></tr>
-                            <tr><td>- Plomberie, électricité</td><td>[Montant]</td><td></td></tr>
-                            <tr><td>- Création SDB</td><td>[Montant]</td><td></td></tr>
                             <tr><td class="font-semibold">Mobilier & Décoration (Chambres)</td><td>[Montant]</td><td>7-10 ans</td></tr>
-                            <tr><td class="font-semibold">Mobilier (Parties communes)</td><td>[Montant]</td><td>7-10 ans</td></tr>
-                            <tr><td class="font-semibold">Matériel Cuisine (Table d'hôtes)</td><td>[Montant]</td><td>5-7 ans</td></tr>
-                            <tr><td class="font-semibold">Linge de maison (lits, SDB)</td><td>[Montant]</td><td>3 ans</td></tr>
-                            <tr><td class="font-semibold">Matériel Informatique & Site Web</td><td>[Montant]</td><td>3 ans</td></tr>
-                            <tr><td class="font-semibold">Frais de création (statuts, etc.)</td><td>[Montant]</td><td></td></tr>
-                            <tr><td class="font-semibold">Trésorerie de Départ (Fonds de roulement)</td><td>[Montant]</td><td></td></tr>
                             <tr class="bg-gray-100 font-bold"><td class="font-semibold">TOTAL INVESTISSEMENT</td><td>[TOTAL I]</td><td></td></tr>
                         </tbody>
                     </table>
                 </div>
 
-                <h2>2. Plan de Financement</h2>
+                <h2>2. Plan de Financement (Statique)</h2>
                 <div class="overflow-x-auto">
                     <table>
                         <thead>
@@ -482,54 +592,8 @@
                         <tbody>
                             <tr><td class="font-semibold">Apport Personnel</td><td>[Montant]</td></tr>
                             <tr><td class="font-semibold">Prêt Bancaire (Emprunt)</td><td>[Montant]</td></tr>
-                            <tr><td class="font-semibold">Aides & Subventions (ex: Région)</td><td>[Montant]</td></tr>
                             <tr class="bg-gray-100 font-bold"><td class="font-semibold">TOTAL FINANCEMENT</td><td>[TOTAL F]</td></tr>
                             <tr><td colspan="2"><em>(Doit être égal au Total Investissement)</em></td></tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <h2>3. Compte de Résultat Prévisionnel (Années 1, 2, 3)</h2>
-                <div class="overflow-x-auto">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Ligne</th>
-                                <th>Année 1 (€)</th>
-                                <th>Année 2 (€)</th>
-                                <th>Année 3 (€)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="bg-blue-50"><td class="font-semibold" colspan="4">CHIFFRE D'AFFAIRES (CA)</td></tr>
-                            <tr><td>- CA Nuitées (Chambres)</td><td>[CA Nuitées A1]</td><td>[CA Nuitées A2]</td><td>[CA Nuitées A3]</td></tr>
-                            <tr><td>- CA Table d'Hôtes</td><td>[CA Table A1]</td><td>[CA Table A2]</td><td>[CA Table A3]</td></tr>
-                            <tr><td>- CA Services Annexes (vélos, etc.)</td><td>...</td><td>...</td><td>...</td></tr>
-                            <tr class="font-semibold bg-gray-100"><td>Total CA (A)</td><td></td><td></td><td></td></tr>
-                            <tr class="bg-blue-50"><td class="font-semibold" colspan="4">CHARGES VARIABLES</td></tr>
-                            <tr><td>- Achats nourriture (Petit-déj)</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Achats nourriture (Table d'hôtes)</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Commissions OTAs (Booking, etc.)</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Frais de blanchisserie (si externalisée)</td><td></td><td></td><td></td></tr>
-                            <tr class="font-semibold bg-gray-100"><td>Total Charges Variables (B)</td><td></td><td></td><td></td></tr>
-                            <tr class="font-bold bg-gray-200"><td>MARGE BRUTE (A - B)</td><td></td><td></td><td></td></tr>
-                            <tr class="bg-blue-50"><td class="font-semibold" colspan="4">CHARGES FIXES</td></tr>
-                            <tr><td>- Loyer (si location) / Remb. Emprunt (Intérêts)</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Assurances (RC Pro, Bâtiment)</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Énergie (Eau, Électricité, Gaz/Fioul)</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Entretien & Maintenance</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Marketing & Publicité (Abo OTAs, site)</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Comptabilité & Frais bancaires</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Taxes (CFE, Taxe de séjour collectée)</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Salaires & Charges sociales (si applicable)</td><td></td><td></td><td></td></tr>
-                            <tr class="font-semibold bg-gray-100"><td>Total Charges Fixes (C)</td><td></td><td></td><td></td></tr>
-                            <tr class="font-bold bg-gray-200"><td>EBE (Excédent Brut d'Exploitation)</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Dotations aux Amortissements</td><td></td><td></td><td></td></tr>
-                            <tr class="font-semibold bg-gray-100"><td>Résultat d'Exploitation (REX)</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Résultat Financier (Intérêts emprunt)</td><td></td><td></td><td></td></tr>
-                            <tr class="font-semibold bg-gray-100"><td>Résultat Avant Impôt</td><td></td><td></td><td></td></tr>
-                            <tr><td>- Impôt sur les Sociétés (si applicable)</td><td></td><td></td><td></td></tr>
-                            <tr class="font-bold text-blue-900 bg-blue-100"><td>RÉSULTAT NET COMPTABLE</td><td></td><td></td><td></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -540,7 +604,7 @@
             <!-- =================================== -->
             <div id="tab5" class="tab-content hidden space-y-8">
                 <p class="text-sm text-gray-600 bg-yellow-50 border border-yellow-200 p-4 rounded-lg">
-                    <strong>Note :</strong> C'est l'onglet qui "pilote" l'onglet financier. Si vous changez un taux d'occupation ici, le CA doit changer dans l'onglet 4.
+                    <strong>Note :</strong> Les hypothèses de calcul de cette page sont statiques. Pour une simulation en direct, veuillez utiliser le simulateur de l'onglet <strong>Prévisionnel Financier</strong>.
                 </p>
 
                 <h2>1. Statut Juridique</h2>
@@ -631,9 +695,11 @@
         </main>
     </div>
 
-    <!-- Script JavaScript pour la fonctionnalité des onglets -->
+    <!-- Script JavaScript pour les onglets ET le calcul -->
     <script>
       document.addEventListener('DOMContentLoaded', () => {
+        
+        // --- 1. GESTION DES ONGLETS ---
         const tabButtons = document.querySelectorAll('.tab-button');
         const tabContents = document.querySelectorAll('.tab-content');
 
@@ -656,6 +722,108 @@
             document.getElementById(tabId).classList.remove('hidden');
           });
         });
+
+        // --- 2. GESTION DU CALCULATEUR FINANCIER ---
+        
+        // Références vers tous les champs de saisie (inputs)
+        const inputs = {
+            nb_chambres: document.getElementById('nb_chambres'),
+            prix_moyen: document.getElementById('prix_moyen'),
+            to_moyen: document.getElementById('to_moyen'),
+            cout_pdj: document.getElementById('cout_pdj'),
+            pct_ota: document.getElementById('pct_ota'),
+            commission_ota: document.getElementById('commission_ota'),
+            charges_fixes: document.getElementById('charges_fixes')
+        };
+
+        // Références vers tous les champs de résultat (outputs)
+        const outputs = {
+            out_ca_nuitees: document.getElementById('out_ca_nuitees'),
+            out_total_nuitees: document.getElementById('out_total_nuitees'),
+            out_prix_moyen_rappel: document.getElementById('out_prix_moyen_rappel'),
+            out_total_ca: document.getElementById('out_total_ca'),
+            out_cout_pdj: document.getElementById('out_cout_pdj'),
+            out_total_nuitees_rappel1: document.getElementById('out_total_nuitees_rappel1'),
+            out_cout_pdj_rappel: document.getElementById('out_cout_pdj_rappel'),
+            out_cout_ota: document.getElementById('out_cout_ota'),
+            out_ca_nuitees_rappel: document.getElementById('out_ca_nuitees_rappel'),
+            out_pct_ota_rappel: document.getElementById('out_pct_ota_rappel'),
+            out_commission_ota_rappel: document.getElementById('out_commission_ota_rappel'),
+            out_total_charges_variables: document.getElementById('out_total_charges_variables'),
+            out_marge_brute: document.getElementById('out_marge_brute'),
+            out_charges_fixes: document.getElementById('out_charges_fixes'),
+            out_total_charges_fixes: document.getElementById('out_total_charges_fixes'),
+            out_resultat: document.getElementById('out_resultat')
+        };
+
+        // Fonction pour formater un nombre en devise (€)
+        const formatCurrency = (num) => {
+            return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(num);
+        };
+
+        // Fonction principale de calcul
+        function calculateFinance() {
+            // 1. Récupérer les valeurs des inputs
+            const nb_chambres = parseFloat(inputs.nb_chambres.value) || 0;
+            const prix_moyen = parseFloat(inputs.prix_moyen.value) || 0;
+            const to_moyen = parseFloat(inputs.to_moyen.value) / 100 || 0; // en %
+            const cout_pdj_par_pers = parseFloat(inputs.cout_pdj.value) || 0;
+            const pct_ota = parseFloat(inputs.pct_ota.value) / 100 || 0; // en %
+            const commission_ota = parseFloat(inputs.commission_ota.value) / 100 || 0; // en %
+            const charges_fixes = parseFloat(inputs.charges_fixes.value) || 0;
+
+            // 2. Effectuer les calculs
+            const total_nuitees = nb_chambres * 365 * to_moyen;
+            const ca_nuitees = total_nuitees * prix_moyen;
+            const total_ca = ca_nuitees; // (On simplifie, CA = CA Nuitées)
+
+            const cout_total_pdj = total_nuitees * 2 * cout_pdj_par_pers; // (Base 2 pers/nuitée)
+            const cout_total_ota = ca_nuitees * pct_ota * commission_ota;
+            const total_charges_variables = cout_total_pdj + cout_total_ota;
+
+            const marge_brute = total_ca - total_charges_variables;
+            const total_charges_fixes = charges_fixes;
+            const resultat = marge_brute - total_charges_fixes;
+
+            // 3. Mettre à jour les champs de résultat (outputs)
+            
+            // Section CA
+            outputs.out_total_nuitees.textContent = total_nuitees.toFixed(0);
+            outputs.out_prix_moyen_rappel.textContent = prix_moyen.toFixed(2);
+            outputs.out_ca_nuitees.textContent = formatCurrency(ca_nuitees);
+            outputs.out_total_ca.textContent = formatCurrency(total_ca);
+
+            // Section Charges Variables
+            outputs.out_total_nuitees_rappel1.textContent = total_nuitees.toFixed(0);
+            outputs.out_cout_pdj_rappel.textContent = cout_pdj_par_pers.toFixed(2);
+            outputs.out_cout_pdj.textContent = formatCurrency(cout_total_pdj);
+            
+            outputs.out_ca_nuitees_rappel.textContent = ca_nuitees.toFixed(0);
+            outputs.out_pct_ota_rappel.textContent = (pct_ota * 100).toFixed(0);
+            outputs.out_commission_ota_rappel.textContent = (commission_ota * 100).toFixed(0);
+            outputs.out_cout_ota.textContent = formatCurrency(cout_total_ota);
+            
+            outputs.out_total_charges_variables.textContent = formatCurrency(total_charges_variables);
+
+            // Section Marge
+            outputs.out_marge_brute.textContent = formatCurrency(marge_brute);
+
+            // Section Charges Fixes
+            outputs.out_charges_fixes.textContent = formatCurrency(charges_fixes);
+            outputs.out_total_charges_fixes.textContent = formatCurrency(total_charges_fixes);
+
+            // Résultat final
+            outputs.out_resultat.textContent = formatCurrency(resultat);
+        }
+
+        // 4. Attacher des écouteurs d'événements
+        // On écoute l'événement 'input' qui se déclenche à chaque modification
+        for (let key in inputs) {
+            inputs[key].addEventListener('input', calculateFinance);
+        }
+
+        // 5. Lancer un premier calcul au chargement de la page
+        calculateFinance();
       });
     </script>
 
